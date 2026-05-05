@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language.PRO — Марафон турецкого языка</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #5B2ECC; --purple-dark: #3D1A99; --purple-light: #EDE8FF;
+  --red: #E8192C; --red-light: #FFE8EA;
+  --yellow: #FFD600; --yellow-dark: #C9AA00;
+  --blue: #1565C0; --blue-light: #E3EEFF;
+  --white: #FFFFFF; --bg: #F7F5FF;
+  --dark: #12082E; --dark2: #2A1558; --gray: #6E6487;
+  --green: #25D366; --green-dark: #1aab52;
+  --wa: +77009570067;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 44px;
+  background: rgba(247,245,255,0.96); backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid rgba(91,46,204,0.12);
+}
+.logo-img { height: 52px; width: auto; display: block; }
+.nav-wa {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green); color: #fff; text-decoration: none;
+  padding: 10px 20px; border-radius: 50px;
+  font-weight: 700; font-size: 14px; transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 44px 60px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 90% at 95% 50%, rgba(91,46,204,.12) 0%, transparent 65%), radial-gradient(ellipse 50% 70% at 5% 90%, rgba(255,214,0,.14) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 50% 0%, rgba(21,101,192,.08) 0%, transparent 60%); }
+.hero-deco { position: absolute; right: -60px; top: 50%; transform: translateY(-55%); width: 520px; height: 520px; border-radius: 50%; background: conic-gradient(from 0deg, var(--purple), var(--blue), var(--red), var(--yellow), var(--purple)); opacity: .08; }
+.hero-deco2 { position: absolute; right: 80px; top: 50%; transform: translateY(-50%); width: 320px; height: 320px; border-radius: 50%; background: var(--yellow); opacity: .06; }
+.hero-content { position: relative; max-width: 720px; }
+.gift-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--dark); border-radius: 50px; padding: 8px 18px; font-size: 13px; font-weight: 700; margin-bottom: 18px; box-shadow: 0 4px 20px rgba(255,214,0,.45); animation: fadeUp .5s ease both; }
+.school-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1.5px solid rgba(91,46,204,.25); border-radius: 50px; padding: 6px 16px; font-size: 13px; font-weight: 700; color: var(--purple); margin-bottom: 24px; animation: fadeUp .5s .06s ease both; }
+h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(28px, 4.5vw, 58px); font-weight: 900; line-height: 1.07; letter-spacing: -2px; color: var(--dark); margin-bottom: 22px; animation: fadeUp .5s .12s ease both; }
+h1 em { font-style: normal; color: var(--purple); }
+h1 mark { background: var(--yellow); color: var(--dark); padding: 0 8px; border-radius: 6px; }
+.hero-sub { font-size: 17px; line-height: 1.7; color: var(--gray); margin-bottom: 38px; max-width: 560px; animation: fadeUp .5s .18s ease both; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; animation: fadeUp .5s .22s ease both; }
+.btn-wa { display: inline-flex; align-items: center; gap: 10px; background: var(--green); color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 50px; font-weight: 700; font-size: 16px; transition: all .25s; box-shadow: 0 4px 24px rgba(37,211,102,.3); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(37,211,102,.4); }
+.btn-scroll { display: inline-flex; align-items: center; gap: 6px; color: var(--gray); text-decoration: none; font-weight: 600; font-size: 15px; transition: color .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn-scroll:hover { color: var(--purple); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 56px; animation: fadeUp .5s .28s ease both; }
+.stat-num { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 900; color: var(--dark); }
+.stat-num em { font-style: normal; color: var(--purple); }
+.stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; font-weight: 600; }
+
+/* PHONE LINK */
+.phone-link { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.phone-link:hover { text-decoration: underline; }
+
+/* SECTIONS */
+section { padding: 88px 44px; }
+.s-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 12px; }
+.s-title { font-family: 'Unbounded', sans-serif; font-size: clamp(22px, 3vw, 38px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; color: var(--dark); margin-bottom: 12px; }
+.s-sub { font-size: 16px; color: var(--gray); line-height: 1.7; max-width: 520px; }
+
+/* LEVELS */
+.levels { background: var(--white); }
+.levels-grid { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 50px; border-radius: 22px; overflow: hidden; border: 1.5px solid rgba(91,46,204,.14); }
+.lvl { padding: 32px 22px; text-align: center; border-right: 1.5px solid rgba(91,46,204,.1); transition: background .3s; }
+.lvl:last-child { border-right: none; }
+.lvl:hover { background: var(--purple-light); }
+.lvl-badge { font-family: 'Unbounded', sans-serif; font-size: 26px; font-weight: 900; color: var(--purple); margin-bottom: 10px; display: block; }
+.lvl-name { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.lvl-desc { font-size: 13px; color: var(--gray); line-height: 1.6; margin-bottom: 14px; }
+.lvl-month { display: inline-block; background: var(--purple-light); color: var(--purple); border-radius: 50px; padding: 4px 14px; font-size: 12px; font-weight: 700; }
+.lvl-cert { display: inline-block; margin-top: 10px; background: rgba(255,214,0,.2); color: var(--yellow-dark); border-radius: 50px; padding: 4px 12px; font-size: 11px; font-weight: 700; }
+
+/* PLATFORM */
+.platform { background: var(--bg); }
+.platform-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 50px; }
+.video-wrap { border-radius: 20px; overflow: hidden; background: var(--dark2); aspect-ratio: 16/10; position: relative; }
+.video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-list { display: flex; flex-direction: column; gap: 20px; }
+.pf-row { display: flex; align-items: flex-start; gap: 16px; }
+.pf-icon { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.pf-icon.purple { background: var(--purple-light); }
+.pf-icon.blue { background: var(--blue-light); }
+.pf-icon.yellow { background: rgba(255,214,0,.15); }
+.pf-icon.red { background: var(--red-light); }
+.pf-row h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--dark); }
+.pf-row p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* SUPPORT */
+.support { background: var(--dark); }
+.support .s-label { color: var(--yellow); }
+.support .s-title { color: var(--white); }
+.support .s-sub { color: rgba(255,255,255,.48); }
+.support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 50px; }
+.sup-card { background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.1); border-radius: 20px; padding: 28px; transition: all .3s; }
+.sup-card:hover { background: rgba(255,255,255,.09); transform: translateY(-4px); }
+.sup-card.accent { background: rgba(91,46,204,.25); border-color: rgba(91,46,204,.5); }
+.sup-icon { font-size: 32px; margin-bottom: 14px; }
+.sup-title { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.sup-text { font-size: 14px; color: rgba(255,255,255,.48); line-height: 1.7; }
+.sup-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sup-tag { background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); border-radius: 50px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+.gift-bar { grid-column: 1/-1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: rgba(255,214,0,.1); border: 1.5px solid rgba(255,214,0,.35); border-radius: 18px; padding: 24px 28px; }
+.gift-bar-icon { font-size: 40px; }
+.gift-bar-text { flex: 1; }
+.gift-bar-text strong { color: var(--yellow); font-size: 16px; display: block; margin-bottom: 4px; }
+.gift-bar-text p { font-size: 14px; color: rgba(255,255,255,.48); }
+.gift-bar-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--dark); text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; white-space: nowrap; transition: all .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.gift-bar-btn:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+
+/* PACKAGES */
+.packages { background: var(--white); }
+.hot-bar { display: flex; align-items: center; gap: 12px; background: linear-gradient(90deg, rgba(91,46,204,.07), rgba(255,214,0,.1)); border: 1.5px solid rgba(91,46,204,.18); border-radius: 14px; padding: 16px 22px; margin-top: 28px; margin-bottom: 44px; flex-wrap: wrap; }
+.hot-bar-text { flex: 1; }
+.hot-bar-text strong { font-size: 15px; color: var(--purple); }
+.hot-bar-text p { font-size: 13px; color: var(--gray); margin-top: 2px; }
+.hot-badge { background: var(--red); color: #fff; border-radius: 50px; padding: 6px 14px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.pkg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.pkg { border-radius: 22px; padding: 32px 26px; border: 1.5px solid rgba(91,46,204,.13); background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden; transition: all .3s; }
+.pkg:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(91,46,204,.12); }
+.pkg.pop { background: var(--dark); border-color: var(--purple); }
+.pkg.pop .pkg-name { color: var(--white); }
+.pkg.pop .pkg-desc { color: rgba(255,255,255,.45); }
+.pkg.pop .feat li { color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.1); }
+.pkg.pop .feat li.no { color: rgba(255,255,255,.25); }
+.pkg.pop .feat li.no::before { color: rgba(255,255,255,.2); }
+.pkg.pop .pkg-sub { color: rgba(255,255,255,.35); }
+.pkg.pop .old { color: rgba(255,255,255,.28); }
+.pkg-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--purple), var(--blue), var(--red)); opacity: 0; transition: opacity .3s; }
+.pkg:hover .pkg-bar, .pkg.pop .pkg-bar { opacity: 1; }
+.pop-badge { position: absolute; top: 18px; right: 18px; background: var(--purple); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 50px; }
+.pkg-num { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700; color: var(--purple); margin-bottom: 10px; letter-spacing: 1px; }
+.pkg.pop .pkg-num { color: var(--yellow); }
+.pkg-name { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 900; color: var(--dark); margin-bottom: 10px; line-height: 1.2; }
+.pkg-desc { font-size: 13px; color: var(--gray); line-height: 1.65; margin-bottom: 20px; }
+.price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.price { font-family: 'Unbounded', sans-serif; font-size: 30px; font-weight: 900; color: var(--purple); }
+.price.yellow { color: var(--yellow); }
+.old { font-size: 15px; color: rgba(0,0,0,.22); text-decoration: line-through; }
+.pkg.pop .old { color: rgba(255,255,255,.28); }
+.pkg-sub { font-size: 12px; color: var(--gray); margin-bottom: 18px; }
+.gift-box { display: flex; align-items: flex-start; gap: 10px; background: rgba(37,211,102,.1); border: 1.5px solid rgba(37,211,102,.3); border-radius: 10px; padding: 12px 13px; margin-bottom: 18px; }
+.gift-title { font-size: 13px; font-weight: 700; color: #0a7a3c; line-height: 1.4; }
+.gift-note { font-size: 11px; color: rgba(10,122,60,.65); margin-top: 2px; }
+.pkg.pop .gift-box { background: rgba(37,211,102,.12); border-color: rgba(37,211,102,.4); }
+.pkg.pop .gift-title { color: #2eff8a; }
+.pkg.pop .gift-note { color: rgba(46,255,138,.55); }
+.feat { list-style: none; flex: 1; margin-bottom: 20px; }
+.feat li { font-size: 13px; color: var(--dark2); padding: 8px 0; border-bottom: 1px solid rgba(91,46,204,.07); display: flex; align-items: flex-start; gap: 10px; }
+.feat li:last-child { border-bottom: none; }
+.feat li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+.feat li.no::before { content: '×'; color: rgba(0,0,0,.2); }
+.feat li.no { color: rgba(0,0,0,.26); }
+.pkg-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; text-decoration: none; padding: 14px; border-radius: 13px; font-weight: 700; font-size: 14px; transition: all .25s; margin-top: auto; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.pkg-btn:hover { background: var(--green-dark); box-shadow: 0 8px 24px rgba(37,211,102,.4); transform: translateY(-2px); }
+.pkg-btn.outline { background: transparent; color: var(--purple); border: 1.5px solid rgba(91,46,204,.3); }
+.pkg-btn.outline:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+/* CERTS */
+.certs { background: var(--bg); }
+.certs-row { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 46px; }
+.cert { flex: 1; min-width: 190px; background: var(--white); border-radius: 18px; padding: 28px 22px; text-align: center; border: 1.5px solid rgba(91,46,204,.1); transition: all .3s; }
+.cert:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(91,46,204,.1); }
+.cert-ico { font-size: 36px; margin-bottom: 10px; }
+.cert-lvl { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.cert-lvl.purple { color: var(--purple); }
+.cert-lvl.blue { color: var(--blue); }
+.cert-lvl.red { color: var(--red); }
+.cert-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+.cert-note { font-size: 13px; color: var(--gray); }
+.cert.bp { border-color: rgba(91,46,204,.3); }
+.cert.bb { border-color: rgba(21,101,192,.25); }
+.cert.br { border-color: rgba(232,25,44,.2); }
+
+/* REVIEWS — SCREENSHOTS GALLERY */
+.reviews { background: var(--white); }
+.reviews-intro { display: flex; align-items: center; gap: 12px; margin-top: 16px; margin-bottom: 40px; }
+.wa-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(37,211,102,.12); border: 1.5px solid rgba(37,211,102,.35); border-radius: 50px; padding: 7px 16px; font-size: 13px; font-weight: 700; color: #0a7a3c; }
+.screenshots-grid {
+  columns: 3; column-gap: 16px;
+}
+.screenshot-item {
+  break-inside: avoid; margin-bottom: 16px;
+  border-radius: 16px; overflow: hidden;
+  border: 1.5px solid rgba(91,46,204,.1);
+  box-shadow: 0 4px 16px rgba(91,46,204,.08);
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+  display: block;
+}
+.screenshot-item:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 32px rgba(91,46,204,.15); }
+.screenshot-item img { width: 100%; display: block; border-radius: 14px; }
+
+/* LIGHTBOX */
+.lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(18,8,46,.92); align-items: center; justify-content: center; padding: 20px; }
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lightbox-close { position: absolute; top: 20px; right: 24px; font-size: 36px; color: #fff; cursor: pointer; line-height: 1; background: none; border: none; padding: 8px; -webkit-tap-highlight-color: transparent; }
+.lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); font-size: 32px; color: #fff; cursor: pointer; background: rgba(255,255,255,.1); border: none; padding: 12px 16px; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+/* CTA */
+.cta-section { background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 50%, var(--blue) 100%); text-align: center; padding: 96px 44px; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); }
+.cta-gift-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--dark); border-radius: 50px; padding: 8px 18px; font-size: 13px; font-weight: 700; margin-bottom: 20px; position: relative; }
+.cta-section h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(24px, 4vw, 44px); font-weight: 900; color: var(--white); margin-bottom: 14px; position: relative; }
+.cta-section p { font-size: 17px; color: rgba(255,255,255,.72); margin-bottom: 16px; position: relative; }
+.cta-phone { display: block; font-size: 22px; font-weight: 800; color: var(--yellow); margin-bottom: 32px; text-decoration: none; position: relative; -webkit-tap-highlight-color: transparent; letter-spacing: 1px; }
+.cta-phone:hover { text-decoration: underline; }
+.btn-wa-big { display: inline-flex; align-items: center; gap: 12px; background: var(--white); color: var(--purple); text-decoration: none; padding: 18px 42px; border-radius: 50px; font-weight: 800; font-size: 17px; transition: all .25s; position: relative; box-shadow: 0 8px 40px rgba(0,0,0,.2); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn-wa-big:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+
+/* FLOAT */
+.float-wa { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 62px; height: 62px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(37,211,102,.5); text-decoration: none; animation: pulse 2.5s infinite; transition: transform .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.float-wa:hover { transform: scale(1.1); animation: none; }
+
+footer { background: var(--dark); color: rgba(255,255,255,.42); text-align: center; padding: 32px 44px; font-size: 13px; }
+footer strong { color: rgba(255,255,255,.8); }
+footer a { color: var(--green); text-decoration: none; font-weight: 700; }
+footer a:hover { text-decoration: underline; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%,100% { box-shadow: 0 8px 32px rgba(37,211,102,.5); } 50% { box-shadow: 0 8px 48px rgba(37,211,102,.8), 0 0 0 12px rgba(37,211,102,.12); } }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .levels-grid { grid-template-columns: repeat(2,1fr); }
+  .platform-wrap { grid-template-columns: 1fr; }
+  .support-grid { grid-template-columns: 1fr; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  .gift-bar { flex-direction: column; text-align: center; }
+  .screenshots-grid { columns: 2; }
+}
+@media (max-width: 640px) {
+  nav { padding: 10px 16px; }
+  section { padding: 60px 18px; }
+  .hero { padding: 100px 18px 48px; }
+  .hero-deco, .hero-deco2 { display: none; }
+  .cta-section { padding: 64px 18px; }
+  footer { padding: 24px 18px; }
+  .float-wa { bottom: 18px; right: 18px; width: 56px; height: 56px; }
+  .screenshots-grid { columns: 1; }
+  .lightbox-prev { left: 6px; }
+  .lightbox-next { right: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#"><img src="logo.jpeg" alt="Language.PRO" class="logo-img"></a>
+  <a href="https://wa.me/77009570067?text=Привет! Хочу записаться на марафон турецкого в Language.PRO" class="nav-wa" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Написать в WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-deco"></div><div class="hero-deco2"></div>
+  <div class="hero-content">
+    <div class="gift-pill">🎁 Купи сегодня — разговорный клуб в подарок на 1-й месяц!</div>
+    <div class="school-pill">🇹🇷 Language.PRO · Онлайн-марафон турецкого</div>
+    <h1>От нуля до <em>уверенного</em> турецкого за <mark>4 месяца</mark></h1>
+    <p class="hero-sub">Интерактивная платформа, куратор на связи 24/7 и разговорный клуб с преподавателем из Турции. Занимайся в любое удобное время — без привязки к расписанию.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/77009570067?text=Привет! Хочу записаться на марафон турецкого в Language.PRO" target="_blank" rel="noopener" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Записаться сейчас
+      </a>
+      <a href="#packages" class="btn-scroll">Смотреть пакеты ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4<em> уровня</em></div><div class="stat-label">A1 · A2 · B1 · B2</div></div>
+      <div><div class="stat-num">1<em> мес</em></div><div class="stat-label">на каждый уровень</div></div>
+      <div><div class="stat-num">24<em>/7</em></div><div class="stat-label">доступ к платформе</div></div>
+      <div><div class="stat-num">1200<em>+</em></div><div class="stat-label">студентов прошли</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section class="levels">
+  <div class="s-label">Программа марафона</div>
+  <div class="s-title">4 уровня · 4 месяца · чёткая структура</div>
+  <p class="s-sub">Один уровень в месяц — от первых слов до уверенной речи.</p>
+  <div class="levels-grid reveal">
+    <div class="lvl"><span class="lvl-badge">A1</span><div class="lvl-name">Начинающий</div><div class="lvl-desc">Алфавит, базовая грамматика, первые фразы.</div><span class="lvl-month">1 месяц</span></div>
+    <div class="lvl" style="background:rgba(91,46,204,.03)"><span class="lvl-badge">A2</span><div class="lvl-name">Элементарный</div><div class="lvl-desc">Разговорный турецкий: кафе, транспорт, путешествия.</div><span class="lvl-month">1 месяц</span><br><span class="lvl-cert">🏅 Сертификат</span></div>
+    <div class="lvl"><span class="lvl-badge">B1</span><div class="lvl-name">Средний</div><div class="lvl-desc">Свободное общение, сериалы без субтитров.</div><span class="lvl-month">1 месяц</span></div>
+    <div class="lvl" style="background:rgba(91,46,204,.03)"><span class="lvl-badge">B2</span><div class="lvl-name">Выше среднего</div><div class="lvl-desc">Уверенный турецкий: идиомы, профессиональная речь.</div><span class="lvl-month">1 месяц</span><br><span class="lvl-cert">🏅 Сертификат</span></div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section class="platform">
+  <div class="s-label">Интерактивная платформа</div>
+  <div class="s-title">Учись когда и где удобно</div>
+  <p class="s-sub">Все уроки, тесты и прогресс — в одном месте. Доступ 24/7 с любого устройства.</p>
+  <div class="platform-wrap reveal">
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <source src="platform_video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="pf-list">
+      <div class="pf-row"><div class="pf-icon purple">🎓</div><div><h4>Интерактивные уроки</h4><p>Видео, тесты, упражнения — всё в одном месте. Прогресс сохраняется автоматически.</p></div></div>
+      <div class="pf-row"><div class="pf-icon yellow">🕐</div><div><h4>Занимайся в любое время</h4><p>Утром, вечером, в выходные — никакого жёсткого расписания.</p></div></div>
+      <div class="pf-row"><div class="pf-icon blue">📱</div><div><h4>Телефон или компьютер</h4><p>Платформа адаптирована под любое устройство. Учи дома, в транспорте, в кафе.</p></div></div>
+      <div class="pf-row"><div class="pf-icon red">📊</div><div><h4>Прогресс и статистика</h4><p>Видишь сколько уроков прошёл, сколько осталось и где нужно подтянуть знания.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="support">
+  <div class="s-label">Поддержка</div>
+  <div class="s-title" style="color:#fff;">Ты никогда не останешься один</div>
+  <p class="s-sub">Куратор и разговорный клуб — всегда рядом на каждом шагу марафона.</p>
+  <div class="support-grid reveal">
+    <div class="sup-card accent">
+      <div class="sup-icon">🧑‍💼</div>
+      <div class="sup-title">Куратор всегда на связи</div>
+      <p class="sup-text">Куратор отвечает на все вопросы по турецкому языку и платформе. Делает персональные мини-разборы тем, объясняет непонятные моменты и всегда придёт на помощь.</p>
+      <div class="sup-tags"><span class="sup-tag">Вопросы по урокам</span><span class="sup-tag">Мини-разборы тем</span><span class="sup-tag">Поддержка в чате</span><span class="sup-tag">Полная обратная связь</span></div>
+    </div>
+    <div class="sup-card">
+      <div class="sup-icon">🗣️</div>
+      <div class="sup-title">Разговорный клуб</div>
+      <p class="sup-text">Живая практика с преподавателем из Турции. Говоришь, слушаешь, задаёшь вопросы — именно так появляется настоящий разговорный навык.</p>
+      <div class="sup-tags"><span class="sup-tag">Носитель языка</span><span class="sup-tag">Живые диалоги</span><span class="sup-tag">Исправление ошибок</span><span class="sup-tag">Реальные ситуации</span></div>
+    </div>
+    <div class="gift-bar">
+      <div class="gift-bar-icon">🎁</div>
+      <div class="gift-bar-text">
+        <strong>Акция: купи сегодня — разговорный клуб в подарок!</strong>
+        <p>При оплате любого пакета с куратором — первый месяц разговорного клуба бесплатно.</p>
+      </div>
+      <a href="https://wa.me/77009570067?text=Хочу воспользоваться акцией — разговорный клуб в подарок! Language.PRO" target="_blank" rel="noopener" class="gift-bar-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Получить подарок
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="s-label">Тарифы</div>
+  <div class="s-title">Выберите свой пакет</div>
+  <p class="s-sub">Оплата ежемесячно — без долгосрочных обязательств. Отмена в любой момент.</p>
+  <div class="hot-bar">
+    <span style="font-size:22px;">🔥</span>
+    <div class="hot-bar-text"><strong>Только сегодня — разговорный клуб в подарок!</strong><p>Купи пакет с куратором и получи 1-й месяц разговорного клуба бесплатно</p></div>
+    <span class="hot-badge">Акция · ограничено</span>
+  </div>
+  <div class="pkg-grid reveal">
+    <div class="pkg">
+      <div class="pkg-bar"></div>
+      <div class="pkg-num">ПАКЕТ 01</div>
+      <div class="pkg-name">Самообучение</div>
+      <p class="pkg-desc">Полный доступ к интерактивной платформе. Занимайся самостоятельно в своём темпе.</p>
+      <div class="price-row"><div class="price">7 490 ₸</div></div>
+      <div class="pkg-sub">в месяц · отмена в любой момент</div>
+      <ul class="feat">
+        <li>Доступ к платформе 24/7</li>
+        <li>Все уроки A1 → A2 → B1 → B2</li>
+        <li>Интерактивные тесты и задания</li>
+        <li>Сертификаты после A2 и B2</li>
+        <li class="no">Поддержка куратора</li>
+        <li class="no">Разговорный клуб</li>
+      </ul>
+      <a href="https://wa.me/77009570067?text=Хочу Самообучение — 7490тг/мес. Language.PRO" target="_blank" rel="noopener" class="pkg-btn outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Записаться в WhatsApp
+      </a>
+    </div>
+    <div class="pkg pop">
+      <div class="pkg-bar"></div>
+      <div class="pop-badge">Популярный</div>
+      <div class="pkg-num">ПАКЕТ 02</div>
+      <div class="pkg-name">С куратором</div>
+      <p class="pkg-desc">Платформа + личная поддержка куратора. Разборы тем, ответы на вопросы, помощь на каждом шагу.</p>
+      <div class="price-row"><div class="price yellow">9 990 ₸</div><div class="old">14 990 ₸</div></div>
+      <div class="pkg-sub">в месяц · скидка 33%</div>
+      <div class="gift-box"><span style="font-size:18px;flex-shrink:0;">🎁</span><div><div class="gift-title">Разговорный клуб — в подарок</div><div class="gift-note">бесплатно на 1-й месяц при покупке сегодня</div></div></div>
+      <ul class="feat">
+        <li>Доступ к платформе 24/7</li>
+        <li>Все уроки A1 → A2 → B1 → B2</li>
+        <li>Сертификаты после A2 и B2</li>
+        <li>Куратор на связи 24/7</li>
+        <li>Мини-разборы тем</li>
+        <li>Полная обратная связь по урокам</li>
+        <li class="no">Разговорный клуб (со 2-го мес.)</li>
+      </ul>
+      <a href="https://wa.me/77009570067?text=Хочу пакет с куратором — 9990тг/мес. Language.PRO" target="_blank" rel="noopener" class="pkg-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Записаться в WhatsApp
+      </a>
+    </div>
+    <div class="pkg">
+      <div class="pkg-bar"></div>
+      <div class="pkg-num">ПАКЕТ 03</div>
+      <div class="pkg-name">Полный пакет</div>
+      <p class="pkg-desc">Всё включено — платформа, куратор и живой разговорный клуб с носителем языка из Турции.</p>
+      <div class="price-row"><div class="price">14 990 ₸</div><div class="old">24 990 ₸</div></div>
+      <div class="pkg-sub">в месяц · скидка 40%</div>
+      <div class="gift-box"><span style="font-size:18px;flex-shrink:0;">🎁</span><div><div class="gift-title">Методичка уровня — в подарок навсегда</div><div class="gift-note">Авторская методичка: правила, словарь, упражнения — остаётся у вас навсегда</div></div></div>
+      <ul class="feat">
+        <li>Доступ к платформе 24/7</li>
+        <li>Все уроки A1 → A2 → B1 → B2</li>
+        <li>Сертификаты после A2 и B2</li>
+        <li>Куратор на связи 24/7</li>
+        <li>Мини-разборы тем</li>
+        <li>Разговорный клуб с носителем</li>
+        <li>Методичка уровня навсегда 📖</li>
+      </ul>
+      <a href="https://wa.me/77009570067?text=Хочу Полный пакет — 14990тг/мес. Language.PRO" target="_blank" rel="noopener" class="pkg-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Записаться в WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs">
+  <div class="s-label">Сертификаты</div>
+  <div class="s-title">Подтверждение твоего уровня</div>
+  <p class="s-sub">После ключевых этапов получаешь официальный сертификат Language.PRO.</p>
+  <div class="certs-row reveal">
+    <div class="cert bp"><div class="cert-ico">🏅</div><div class="cert-lvl purple">A2</div><div class="cert-name">Элементарный уровень</div><p class="cert-note">После 2-го месяца марафона.</p></div>
+    <div class="cert bb"><div class="cert-ico">🏆</div><div class="cert-lvl blue">B2</div><div class="cert-name">Выше среднего</div><p class="cert-note">После 4-го месяца. Уверенный турецкий.</p></div>
+    <div class="cert br"><div class="cert-ico">⭐</div><div class="cert-lvl red">C1</div><div class="cert-name">Продвинутый уровень</div><p class="cert-note">Для тех, кто продолжает путь.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS — REAL WHATSAPP SCREENSHOTS -->
+<section class="reviews">
+  <div class="s-label">Отзывы студентов</div>
+  <div class="s-title">Реальные отзывы из WhatsApp</div>
+  <div class="reviews-intro">
+    <div class="wa-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Скриншоты из WhatsApp · без редактирования
+    </div>
+  </div>
+  <div class="screenshots-grid reveal">
+    <div class="screenshot-item" onclick="openLightbox(0)"><img src="rev1.jpeg" alt="Отзыв 1" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(1)"><img src="rev2.jpeg" alt="Отзыв 2" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(2)"><img src="rev3.jpeg" alt="Отзыв 3" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(3)"><img src="rev4.jpeg" alt="Отзыв 4" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(4)"><img src="rev5.jpeg" alt="Отзыв 5" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(5)"><img src="rev6.jpeg" alt="Отзыв 6" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(6)"><img src="rev7.jpeg" alt="Отзыв 7" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(7)"><img src="rev8.jpeg" alt="Отзыв 8" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(8)"><img src="rev9.jpeg" alt="Отзыв 9" loading="lazy"></div>
+    <div class="screenshot-item" onclick="openLightbox(9)"><img src="rev10.jpeg" alt="Отзыв 10" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox2()">✕</button>
+  <button class="lightbox-prev" onclick="prevImg(event)">&#8249;</button>
+  <img id="lightbox-img" src="" alt="Отзыв">
+  <button class="lightbox-next" onclick="nextImg(event)">&#8250;</button>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-gift-pill">🎁 Только сегодня — разговорный клуб в подарок!</div>
+  <h2>Начни марафон прямо сейчас</h2>
+  <p>Напиши нам — ответим за 5 минут и поможем выбрать пакет 🇹🇷</p>
+  <a href="tel:+77009570067" class="cta-phone">+7 (700) 957-00-67</a>
+  <br>
+  <a href="https://wa.me/77009570067?text=Привет! Хочу начать марафон турецкого в Language.PRO. Расскажите о пакетах" target="_blank" rel="noopener" class="btn-wa-big">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Написать в WhatsApp
+  </a>
+</section>
+
+<footer>
+  <strong>Language.PRO</strong> — Онлайн-марафон турецкого языка<br>
+  <span style="margin-top:8px;display:block;">
+    © 2025 · Все права защищены ·
+    <a href="tel:+77009570067">+7 (700) 957-00-67</a> ·
+    <a href="https://wa.me/77009570067" target="_blank" rel="noopener">WhatsApp</a>
+  </span>
+</footer>
+
+<a href="https://wa.me/77009570067?text=Привет! Хочу узнать о марафоне турецкого Language.PRO" target="_blank" rel="noopener" class="float-wa" title="Написать в WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Lightbox
+  const imgs = ['rev1.jpeg','rev2.jpeg','rev3.jpeg','rev4.jpeg','rev5.jpeg','rev6.jpeg','rev7.jpeg','rev8.jpeg','rev9.jpeg','rev10.jpeg'];
+  let cur = 0;
+  function openLightbox(i) {
+    cur = i;
+    document.getElementById('lightbox-img').src = imgs[cur];
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox2();
+  }
+  function closeLightbox2() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function prevImg(e) {
+    e.stopPropagation();
+    cur = (cur - 1 + imgs.length) % imgs.length;
+    document.getElementById('lightbox-img').src = imgs[cur];
+  }
+  function nextImg(e) {
+    e.stopPropagation();
+    cur = (cur + 1) % imgs.length;
+    document.getElementById('lightbox-img').src = imgs[cur];
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox2();
+    if (e.key === 'ArrowLeft') { cur = (cur-1+imgs.length)%imgs.length; document.getElementById('lightbox-img').src=imgs[cur]; }
+    if (e.key === 'ArrowRight') { cur = (cur+1)%imgs.length; document.getElementById('lightbox-img').src=imgs[cur]; }
+  });
+</script>
+</body>
+</html>
